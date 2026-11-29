@@ -1,0 +1,6 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "deviceId": "8fc89913-2b3c-4833-9586-52659724f00a",
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.2-sol"
+}

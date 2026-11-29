@@ -1,0 +1,135 @@
+#  Customize BASH PS1 prompt to show current GIT repository and branch.
+#  by Mike Stewart - http://MediaDoneRight.com
+
+#  SETUP CONSTANTS
+#  Bunch-o-predefined colors.  Makes reading code easier than escape sequences.
+#  I don't remember where I found this.  o_O
+
+alias dotfiles='cd ${HOME}/.dotfiles'
+alias py='python3'
+
+# Unix Shorcuts
+alias ls='ls --color=auto'
+alias dir='dir --color=auto'
+alias vdir='vdir --color=auto'
+
+alias ll='la -lh --color=auto'
+alias la='ls -A --color=auto'
+alias l='la -CF --color=auto'
+
+alias dir='dir --color=auto'
+alias vdir='vdir --color=auto'
+
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+#Programs
+
+
+#Location Alias
+alias repo='cd /C/Users/lblocker/Source/repos'
+alias mdq='cd /C/Users/lblocker/Source/repos/Medi-Q'
+alias ext='cd /C/Users/lblocker/Source/repos/MediQ_External_Interface'
+alias cp2='cd /C/Users/lblocker/Source/repos/CP\ 2.0'
+
+# ls when changing directory
+cd() {
+  builtin cd "$@" && ls
+}
+
+cdl() {
+  builtin cd "$@" && ll
+}
+
+# location aliases
+alias repo='cd /mnt/c/Users/lblocker/Developer/Repository'
+alias logs='cd "C:\ProgramData\Mobile Health"'-
+alias tools='cd /Users/dblock/tools'
+
+# docker
+alias d='docker'
+alias dc='docker compose'
+alias de='docker exec -it'
+alias dcb='docker compose build'
+alias dcd='docker compose down'
+alias dcu='docker compose up -d'
+alias dlf='docker logs -f'
+alias dps='docker ps -a'
+
+# kubectl
+alias k='kubectl'
+alias kgp='k get pods'
+alias klf='k logs -f'
+alias kcc='k config current-context'
+alias kdev='k config use-context dev-mh-aks-new'
+alias kdevf='k config use-context dev-fe-aks-2023'
+alias kqab='k config use-context qa-mh-aks-2022'
+alias kqaf='k config use-context QA-FE-AKS-2023'
+alias kuatb='k config use-context uat-mh-aks-2022'
+alias kuatf='k config use-context UAT-FE-AKS-2023'
+alias kprodf='k config use-context prod-mh-aks'
+alias kprodb='k config use-context prod-mh-aks-2022'
+
+# action aliases
+alias ehosts='vim /C/Windows/System32/drivers/etc/hosts'
+
+# general aliases
+alias ls='ls --color=auto'
+alias du='du -k --max-depth=1 $argv'
+alias df='df -kh $argv'
+alias l='ls'
+alias ll='ls -lAh'
+alias la='ls -a'
+alias lal='ls -lah'
+alias less='less -R'
+alias b='bundle exec'
+alias o='start .'
+alias update='source ~/.bashrc'
+
+# git aliases
+# alias d='gd $argv'
+alias ga='git add -A'
+alias gap='ga -p'
+alias gau='git add -u'
+alias gbr='git branch -v'
+alias gc='git commit -v'
+alias gca='git commit -v -a'
+alias gcam='gca --amend'
+alias gch='git cherry-pick'
+alias gcf='git clean -f'
+alias gcm='git commit -v --amend'
+alias gco='git checkout'
+alias gcob='git checkout -b'
+alias gcop='gco -p'
+alias gd='git diff -M'
+alias gd.='git diff -M --color-words="."'
+alias gdw='git diff -M --color-words="\w+"'
+alias gdc='git diff --cached -M'
+alias gdc.='git diff --cached -M --color-words="."'
+alias gdcw='git diff --cached -M --color-words="\w+"'
+alias gf='git fetch --tags --prune'
+alias glog='git log --date-order --pretty="format:%C(yellow)%h%Cblue%d%Creset %s %C(dim white) %an, %ar%Creset"'
+alias gl='glog --graph'
+alias gla='gl --all'
+alias glo='gl HEAD origin/$(git_current_branch)'
+alias gm='git merge --no-ff'
+alias gmf='git merge --ff-only'
+alias gmfthis='gmf origin/$(git_current_branch)'
+alias gpl='git pull'
+alias gps='git push'
+alias gpthis='gp origin $(git_current_branch):$(git_current_branch)'
+alias gpthis!='gp --set-upstream origin $(git_current_branch):$(git_current_branch)'
+alias gr='git reset'
+alias grb='git rebase -p'
+alias grbthis='grb origin/$(git_current_branch)'
+alias grbc='git rebase --continue'
+alias grbi='git rebase -i'
+alias grh='git reset --hard'
+alias grhthis='grh origin/$(git_current_branch)'
+alias grp='gr --patch'
+alias grsh='git reset --soft HEAD~'
+alias grv='git remote -v'
+alias gs='git status -sb'
+alias gst='git stash'
+alias gstp='git stash pop'

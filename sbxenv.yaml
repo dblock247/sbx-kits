@@ -1,0 +1,32 @@
+# https://docs.docker.com/ai/sandboxes/configuration/
+schemaVersion: "1"
+name: kits
+agent: sbx-pi
+
+kits:
+  - docker.io/dblock247/sbx-pi:latest
+
+workspace: .
+additionalWorkspaces:
+  - path: /Users/lblocker/.pi/agent/sessions
+    target: /home/agent/.pi/agent/sessions
+    readOnly: false
+  - path: /Users/lblocker/.opensrc
+    target: /home/agent/.opensrc
+    readOnly: false
+
+env:
+  IS_SANDBOX: "1"
+  AI_AGENT: pi
+  PI_CODING_AGENT: true
+  PI_SKIP_VERSION_CHECK: "0"
+  PI_TELEMETRY: "0"
+  PI_PROVIDER: "openai-codex"
+  PI_MODEL: gpt-5.6-sol
+  PI_REASONING_LEVEL: medium
+  DOTNET_ENVIRONMENT: Development
+  ASPNETCORE_ENVIRONMENT: Development
+
+ports:
+  - sandbox: 5000
+    # host: 3000

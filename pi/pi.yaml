@@ -1,0 +1,121 @@
+# syntax=docker/sandbox-kit:3
+# https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/SPEC-v3.md
+schemaVersion: "3"
+kind: workload
+displayName: Pi Agent
+description: The Pi coding agent.
+
+args:
+  version:
+    default: "1.7.0"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    buildArg: PI_VERSION
+
+provides: ["pi@${{ kit.args.version }}"]
+capabilities:
+  # - type: com.docker.sandbox/network-policy@2
+  # - type: com.docker.sandbox/credential@1
+  # - type: com.docker.sandbox/volume@1
+  # - type: com.docker.sandbox/port@1
+  # - type: com.docker.sandbox/lifesycle@1
+  # - type: com.docker.sandbox/agent-context@1
+  # - type: com.docker.sandbox/agent-skills@1
+  # - type: com.docker.sandbox/resources@1
+  - type: com.docker.sandbox/sbx@1
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - localhost:8000
+          - www.superlogical.com:443
+          - pi.dev:443
+          - auth.openai.com
+          - api.openai.com
+          - chatgpt.com
+          - registry.npmjs.org
+          - builds.dotnet.microsoft.com
+          - download.docker.com
+          - dot.net
+          - raw.githubusercontent.com
+          - github.com
+          - aka.ms
+          - ci.dot.net
+          - mcp.exa.ai
+          - github.com
+          - api.github.com
+          - api.individual.githubcopilot.com
+          - emqx.elbee.dev
+          - api.nuget.org
+  # - type: com.docker.sanbox/credential@1
+  #   config:
+  #     service: pi
+  #     phase: runtime
+  #     apiKey:
+  #       name: OPENAI_API_KEY
+  #       proxyManaged: true
+  #       inject:
+  #         - domain: api.openai.com
+  #           header: x-api-key
+  #           format: "%s"
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      filename: AGENTS.md
+      contentFile: ./context.md
+
+# sandbox:
+#   image: "dblock247/sbx-template-pi:latest"
+#   entrypoint: [pi]
+#   command:
+#     default: []
+#     interactive: []
+#   # resources:
+#   #   memory: 4g
+#
+# agentInstructions:
+#  filename: AGENTS.md
+#  content: |
+#    ## Sandbox environment
+#
+#    You are running inside a Docker sandbox. The workspace is mounted at
+#    its absolute host path. `sudo` is passwordless; use it for package
+#    installs.
+#
+# permissions:
+#   network:
+#     allow:
+#       - pi.dev:443
+#       - auth.openai.com
+#       - api.openai.com
+#       - chatgpt.com
+#       - registry.npmjs.org
+#       - builds.dotnet.microsoft.com
+#       - download.docker.com
+#       - dot.net
+#       - raw.githubusercontent.com
+#       - github.com
+#       - aka.ms
+#       - ci.dot.net
+#       - mcp.exa.ai
+#       - github.com
+#       - api.github.com
+#       - api.individual.githubcopilot.com
+#       - emqx.elbee.dev
+#       - api.nuget.org
+#
+# # ports:
+# #   - container: 5000
+# #     protocol: tcp
+# #     name: web
+#
+# # https://pi.dev/docs/latest/environment-variables
+# environment:
+#   variables:
+#     IS_SANDBOX: "1"
+#     AI_AGENT: pi
+#     PI_CODING_AGENT: true
+#     PI_TRUE_COLOR: 1
+#     PI_SKIP_VERSION_CHECK: "0"
+#     PI_TELEMETRY: "0"
+#     OPENSRC_HOME: /home/agent/.opensrc
+#     DOTNET_ROOT: /home/agent/.dotnet
+#     # DOCKER_SANDBOXES_DOCKER_SIZE: 10g
